@@ -1,0 +1,40 @@
+present: nursing-homes_2022-01-27.zip
+
+Jan 2022: 15,238 rows
+  column                     blank   non-numeric
+  ccn                            0
+  state                          0
+  certified_beds                 0             0
+  residents_per_day             73             0
+  ownership_type                 0
+  overall_rating               218             0
+  nurse_staffing_hours         496             0
+  staff_turnover             2,514             0
+  total_fines_dollars            0             0
+  ownership_change_12mo          0
+  special_focus_status      14,711
+  distinct ccn: 15,238; ccn lengths: [6]
+  [PASS] 2022 rows: actual 15,238, expected 15,238
+  [PASS] 2022 blanks residents_per_day: actual 73, expected 73
+  [PASS] 2022 blanks overall_rating: actual 218, expected 218
+  [PASS] 2022 blanks nurse_staffing_hours: actual 496, expected 496
+  [PASS] 2022 blanks staff_turnover: actual 2,514, expected 2,514
+present: nursing-homes_2023-01-02.zip
+
+Jan 2023: 15,107 rows
+  column                     blank   non-numeric
+  ccn                            0
+  state                          0
+  certified_beds                 0             0
+  residents_per_day             78             0
+  ownership_type                 0
+  overall_rating               182             0
+  nurse_staffing_hours         500             0
+  staff_turnover             2,502             0
+  total_fines_dollars            0             0
+  ownership_change_12mo          0
+  special_focus_status      14,581
+  distinct ccn: 15,107; ccn lengths: [6]
+  [PASS] 2023 rows: actual 15,107, expected 15,107
+
+ALL CHECKS PASS
