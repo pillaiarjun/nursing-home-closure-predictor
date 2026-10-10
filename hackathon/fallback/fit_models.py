@@ -9,6 +9,7 @@ Usage:
   .venv/bin/python hackathon/fallback/fit_models.py              # full fit: 4 chains, 500/500
   .venv/bin/python hackathon/fallback/fit_models.py --no-gbm     # 1:30 deadline variant (05b)
   .venv/bin/python hackathon/fallback/fit_models.py --smoke      # 1 chain, 50 tune, 50 draws
+  hackathon/fallback/run_background.sh local-1305                # full fit in the background
 """
 import argparse
 import sys
@@ -167,15 +168,16 @@ def score(name, y, s):
 
 
 def calibration(y, p, n_bins=10):
-    # Equal-count bins (deciles of predicted probability). Rare outcome, so
-    # equal-width bins on [0, 1] would put nearly every home in the first bin.
-    bins = pd.qcut(pd.Series(p).rank(method="first"), n_bins, labels=False)
-    t = pd.DataFrame({"bin": bins + 1, "p": p, "y": y}).groupby("bin")
-    return pd.DataFrame({
-        "p_min": t["p"].min(), "p_max": t["p"].max(),
+    """10 equal-width bins on [0, 1]; empty bins are dropped. Returns (table, n_empty)."""
+    edges = np.linspace(0, 1, n_bins + 1)
+    bins = np.clip(np.digitize(p, edges[1:-1]), 0, n_bins - 1)
+    t = pd.DataFrame({"bin": bins, "p": p, "y": y}).groupby("bin")
+    tab = pd.DataFrame({
         "mean_predicted": t["p"].mean(), "observed_rate": t["y"].mean(),
         "count": t["y"].size(), "closures": t["y"].sum(),
-    }).reset_index().astype({"bin": int})
+    })
+    tab.insert(0, "p_range", [f"{edges[b]:.1f}-{edges[b + 1]:.1f}" for b in tab.index])
+    return tab.reset_index(drop=True), n_bins - len(tab)
 
 
 # ---------- main ----------
@@ -193,10 +195,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data-dir", type=Path, default=HACK / "data")
     ap.add_argument("--out", type=Path, default=HACK / "fallback" / "out")
+    ap.add_argument("--tag", help="write to OUT/<tag>/ instead of OUT/")
     ap.add_argument("--smoke", action="store_true", help="1 chain, 50 tune, 50 draws")
     ap.add_argument("--no-gbm", action="store_true", help="05b: skip gradient boosting")
     ap.add_argument("--seed", type=int, default=20261010)
     args = ap.parse_args()
+    if args.tag:
+        args.out = args.out / args.tag
     args.out.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
 
@@ -246,7 +251,8 @@ def main():
         results.append(score("3 gradient boosting (HistGradientBoosting)", y_te, p_gbm))
 
     comparison = pd.DataFrame(results)
-    calib = calibration(y_te, p_mean)
+    calib, empty_bins = calibration(y_te, p_mean)
+    print(f"calibration: {len(calib)} non-empty bins, {empty_bins} empty bins dropped")
     coefs = pd.concat([
         interval_table(a[:, None], ["intercept"]),
         interval_table(b, features),
@@ -279,8 +285,8 @@ def main():
         "## Train rows with any missing input, by label",
         "", missing_tab.to_markdown(), "",
         "## Model comparison (2023 test)", "", comparison.to_markdown(index=False, floatfmt=("", "d", ".3f", ".3f", "d", "d", ".1f", ".1f")), "",
-        "## Calibration, model 2 (deciles of predicted probability)", "",
-        calib.to_markdown(index=False, floatfmt=("d", ".4f", ".4f", ".4f", ".4f", "d", "d")), "",
+        f"## Calibration, model 2 (10 equal-width bins on [0, 1]; {empty_bins} empty bins dropped)", "",
+        calib.astype({"count": str, "closures": str}).to_markdown(index=False, floatfmt=".4f"), "",
         "## Coefficients, model 2 (standardized scale, 90% intervals)", "",
         coefs.to_markdown(index=False, floatfmt=".3f"), "",
         "## State intercepts, model 2 (90% intervals, sorted)", "",
