@@ -109,8 +109,8 @@ def demo_values(files, test_rows, test_pos):
         rows = read_csv(files["calibration"])
         cols = list(rows[0])
         pc = pick(cols, "mean_pred", "predicted", avoid=("min", "max"))
-        oc = pick(cols, "observed")
-        cc = pick(cols, "count", "n_homes", "homes")
+        oc = pick(cols, "observed", "obs_rate", "obs")
+        cc = pick(cols, "count", "n_homes", "homes") or ("n" if "n" in cols else None)
         def band(r):
             return (f"predicted {num(r[pc]):.1%}, observed {num(r[oc]):.1%}"
                     + (f" across {num(r[cc]):,.0f} homes" if cc else ""))
@@ -121,8 +121,8 @@ def demo_values(files, test_rows, test_pos):
         rows = read_csv(files["coefficients"])
         cols = list(rows[0])
         tc, mc = cols[0], pick(cols, "mean")
-        lo = pick(cols, "q05", "5%", "lower", "hdi_5", "low")
-        hi = pick(cols, "q95", "95%", "upper", "hdi_95", "high")
+        lo = pick(cols, "q05", "p05", "5%", "lower", "hdi_5", "low")
+        hi = pick(cols, "q95", "p95", "95%", "upper", "hdi_95", "high")
         terms = [r for r in rows if r[tc] not in ("intercept", "state_sd") and "intercept" not in r[tc].lower()]
         if mc:
             terms.sort(key=lambda r: abs(num(r[mc])), reverse=True)

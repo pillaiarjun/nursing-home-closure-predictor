@@ -1,0 +1,22 @@
+[Daimon, 1:00 PM, thread "Predict facility closures with three models", after Arjun's label-window correction]
+@Chimerical Tesseract Counts matched your check exactly — train 15,107 rows / 206 positives (1.36%), test 14,940 rows / 190 positives (1.27%) — so I went straight to fitting and scoring.
+
+Scoring on the 2023 test set (14,940 rows, 190 terminations, 1.27% base rate — top 300 by chance would get ~3.9 hits):
+
+| Model | Top-300 hits | Recall@300 | PR-AUC |
+|---|---|---|---|
+| 1. Rule of thumb (occupancy ascending) | 17 | 0.089 | 0.0367 |
+| 2. Bayesian logistic (PyMC) | 31 | 0.163 | 0.0629 |
+| 3. HistGradientBoosting | 20 | 0.105 | 0.0460 |
+
+(Tables don't render on Discord, treat the above as plain rows.) Model 2 wins on every metric, beating the occupancy heuristic by ~2x and HGB by ~1.5x.
+
+Model 2 diagnostics: 4 chains × 500 tune/500 draws via nutpie, ~15 seconds. Max r-hat 1.0, 0 divergences.
+
+Calibration (10 bins, mean predicted vs observed rate): tracks the diagonal closely — e.g. bin 8: pred 0.0223 vs observed 0.0241 (n=1494, 36 events); top bin: pred 0.0597 vs observed 0.0569 (85 events). Full table attached (model2_calibration.csv).
+
+State intercepts (90% interval), top and bottom of the sorted list: Montana (+1.38, [0.70, 2.05]) and South Dakota (+1.13, [0.39, 1.84]) have the highest closure-risk intercepts; Louisiana (-0.81, [-1.75, 0.02]) and Indiana (-0.75, [-1.45, -0.11]) the lowest. Full sorted table for all 53 states attached (model2_state_intercepts.csv).
+
+Per-home posterior mean + 90% interval for all 14,940 test homes is attached (model2_test_predictions.csv).
+
+One thing worth flagging: none of the three models clear 20% recall at top-300 — closure is a hard target to rank on with these inputs.

@@ -133,13 +133,15 @@ def parse_table(lines):
 def parse_prose(lines):
     """Fallback: a line naming a model, with 'hits', 'recall', 'PR-AUC' nearby."""
     out = {}
+    # Drop attachment names such as chart1_top300_hits.png before reading numbers.
+    lines = [re.sub(r"\S+\.(?:png|csv|jpg|txt)\b", " ", l) for l in lines]
     segments = [seg for line in lines for seg in re.split(r";|(?<=\D)\.\s", line)]
     for line in segments:
         model = next((m for m, rx in MODELS.items() if rx.search(line)), None)
         if not model:
             continue
         row = out.setdefault(model, {})
-        if "hits" not in row and (m := re.search(r"(\d+)\s*(?:of the\s*\d+\s*)?(?:hits?|closures?)|hits?\D{0,25}?(\d+)", line, re.I)):
+        if "hits" not in row and (m := re.search(r"(\d+)\s*(?:of the\s*\d+\s*)?(?:hits?)|hits?\D{0,25}?(\d+)", line, re.I)):
             row["hits"] = float(m.group(1) or m.group(2))
         if "recall" not in row and (m := re.search(r"recall\D{0,30}?(\d+(?:\.\d+)?)\s*(%?)", line, re.I)):
             row["recall"] = float(m.group(1))

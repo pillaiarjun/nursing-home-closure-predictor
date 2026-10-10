@@ -1,0 +1,8 @@
+[Daimon, 1:07 PM, same thread, reply to Arjun's results-package request]
+All set — no refit needed, everything from the earlier fit was still in the session.
+
+Model 2 coefficient table (posterior means, 90% interval, standardized scale, sorted by magnitude) is attached as model2_coefficients.csv, along with chart1_top300_hits.png and chart2_forest_coefficients.png.
+
+Plain-English summary: Special Focus Facility status is the single strongest predictor of closure — being flagged SFF or SFF-candidate corresponds to roughly 2.3x higher odds of closing (coefficient +0.85, 90% interval [0.37, 1.30], clearly positive) holding everything else fixed. Facility size and occupancy are next, both protective: larger facilities (log certified beds, -0.78 [-0.91, -0.66]) and those running closer to full occupancy (-0.55 [-0.67, -0.43]) are markedly less likely to close, consistent with scale and demand cushioning a home against shutdown. Total regulatory fines have a smaller but still credible positive effect (+0.26 [0.12, 0.42]) — more fines, somewhat higher risk. Ownership type, nurse staffing hours, staff turnover, overall star rating, and a recent ownership change all have 90% intervals that straddle zero in this sample — none of those is a reliable individual signal here, and the ownership-change effect in particular is too wide to read ([-1.29, 0.57]) because few homes in the data changed hands.
+
+One caveat for the writeup: these are standardized-scale coefficients from a single hierarchical logistic fit, not causal estimates — occupancy and facility size are correlated with each other and with state, so treat the ranking as "what the model leans on" rather than independent causal drivers.

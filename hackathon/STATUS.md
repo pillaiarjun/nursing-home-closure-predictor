@@ -96,3 +96,21 @@ Environment: Intel Mac, Python 3.13. The newest llvmlite won't build from source
 - For the 1:30 variant, use 06b and 08b (two models). 06 and 08 stay word for word from the game plan.
 - Earlier today I put a draft of the Story and Method sections in a Google Doc in the Google Drive account connected to Claude, which is not your usual one. The repo's `nursing-home-closures-post-draft.md` replaces it, so that doc can be deleted.
 - `fallback/out/test_predictions.csv` contains CCNs. It's gitignored, and it must never go into the post.
+
+## Round 3: Daimon's fit and results package, verified (1:15 PM)
+
+Arjun corrected the label window in thread "Predict facility closures with three models" (Decision.AI, #team-closure-predictors), and that thread now holds the fit. It drops homes terminated before their snapshot. Daimon's counts match our rebuild exactly: train 15,107 rows / 206 positives, test 14,940 / 190.
+
+| Check | Result |
+|---|---|
+| `compare_daimon_reply.py --mode fit` on the 05 reply | PASS: r-hat 1.0, 0 divergences, hits 17 / 31 / 20 |
+| Daimon's per-home predictions vs our labels | Same 14,940 CCNs; all 14,940 labels agree; Bayesian top-300 hits recomputed = 31, PR-AUC = 0.0629 |
+| Our own occupancy ranking | 17 hits (Daimon: 17) |
+| Local fallback full fit (`out/local-1310`, our rebuilt joins) | r-hat 1.009, 0 divergences; hits 17 / 32 / 19; every coefficient within ~0.01 of Daimon's, same signs; same top-five states |
+| `compare_fits.py` | AGREE |
+| `scan_names.py` on both replies, the 3 result CSVs, the filled post and the filled demo notes | PASS: no names or CCNs |
+
+Notes:
+- Daimon's calibration uses equal-count bins (1,494 homes each), not equal-width bins. Its top bin predicted 6.0% and observed 5.7%.
+- Fixed during this round: the prose parser read "hits" from an attachment name (`chart1_top300_hits.png`) and from a sentence mentioning closure; `fill_results.py` now recognizes Daimon's `p05`/`p95`, `obs_rate` and `n` columns.
+- Daimon's files are in `hackathon/data/daimon/` (gitignored; `model2_test_predictions.csv` has CCNs). `comparison.csv` there was typed from the 05 reply's table.
