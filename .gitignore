@@ -6,3 +6,5 @@ hackathon/fallback/out/
 hackathon/fallback/synthetic/
 hackathon/fallback/out-smoke/
 hackathon/fallback/refjoins/
+*test_predictions*.csv
+*_predictions.csv

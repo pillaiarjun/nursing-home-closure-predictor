@@ -114,3 +114,13 @@ Notes:
 - Daimon's calibration uses equal-count bins (1,494 homes each), not equal-width bins. Its top bin predicted 6.0% and observed 5.7%.
 - Fixed during this round: the prose parser read "hits" from an attachment name (`chart1_top300_hits.png`) and from a sentence mentioning closure; `fill_results.py` now recognizes Daimon's `p05`/`p95`, `obs_rate` and `n` columns.
 - Daimon's files are in `hackathon/data/daimon/` (gitignored; `model2_test_predictions.csv` has CCNs). `comparison.csv` there was typed from the 05 reply's table.
+
+## Round 4: final post, demo, submission (1:30 PM)
+
+- `post/POST-FINAL.md`: Method now matches the 1:00 refit. The windows are Apr 1 to Mar 31. Dropped homes: 41 / 32 unmatched, 61 / 87 terminated before the snapshot, 29 / 48 already closing. That leaves 15,107 / 206 and 14,940 / 190. Max r-hat is 1.0 with 0 divergences, and calibration is described as 10 equal-count bins of 1,494 homes. Results has the finding sentence, prose for all four tables, and a reproducibility paragraph. Gate: no FILL / CONFIRM / TABLE / TODO, PyMC Labs link present, `scan_names.py` PASS.
+- Missing-input counts (2,598 train homes; 65 of 206 positives vs 2,533 of 14,901 negatives) come from our rebuild of the final tables, which matches Daimon's rows and labels exactly. Daimon reported missing counts only for the pre-correction tables (`replies/05a-fit-counts.txt`, 12:53).
+- Arjun's Data section said 15,107 Jan 2023 homes matched the termination file. Corrected to 15,075 of 15,107, since 32 were unmatched.
+- Chart markers: Daimon produced `chart1_top300_hits.png` and `chart2_forest_coefficients.png`. These are placed under new markers after the comparison and coefficient tables. The original calibration and state chart markers have no file yet; Daimon draws them at publish or they get dropped.
+- `post/DEMO-FINAL.md`: 292 spoken words, five beats, spoken numbers in bold. `messages/08-submission-filled.txt`: finding filled in; link placeholders kept.
+- `checks/check_blog.py`: PASS on a mock good page; STOP on a missing link, a leftover marker, a missing table, and a planted name or CCN.
+- `.gitignore` now also excludes `*test_predictions*.csv` and `*_predictions.csv`.

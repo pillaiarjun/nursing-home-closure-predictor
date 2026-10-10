@@ -1,0 +1,9 @@
+NOTE (delete before posting): [THREAD LINK] is the new thread "Predict facility closures with three models" in #team-closure-predictors, not the original Thread A.
+
+Team: Closure Predictors
+Track: Track 02, Data Journalism
+Finding: Trained on 2022 nursing homes and tested on 2023, a Bayesian model using only public CMS data put 31 of the 190 homes that closed in its 300 riskiest picks: about eight times the 4 expected by chance, and nearly double a simple occupancy ranking (17).
+What we built: a forward test of whether public CMS data can flag a nursing home closure a year ahead. Three models (a rule of thumb, a Bayesian logistic regression in PyMC, gradient boosting), trained on 2022 homes and scored on 2023 homes.
+Post: [BLOG LINK]
+Code and data: [ZIP LINK] (the README lists the three CMS download links and the run order)
+Daimon thread: [THREAD LINK]
