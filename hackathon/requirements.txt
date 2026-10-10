@@ -7,3 +7,4 @@ pandas==3.0.6
 pymc==6.3.2
 pytensor==3.3.3
 scikit-learn==1.9.1
+tabulate==0.10.0
