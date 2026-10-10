@@ -71,9 +71,37 @@ python3 -m venv .venv
 
 No facility names and no per-home risk scores. A public "likely to close" list can cause the closure it predicts: families move residents out, staff leave, lenders pull back. Per-home predictions and the downloaded CMS files stay out of git (see `.gitignore`).
 
-## Caveats
+## Limitations
 
-- **A CMS termination is not always a closure.** Mergers carry the same code, so the label overcounts true closures.
-- **Recent years in the termination file look incomplete.** The test year may be missing a few closures.
-- **There is only one test year, with about 190 closures.** Differences of a few hits between models are within the noise.
-- **Coefficients are associations, not causes.** Size, occupancy and state move together.
+These are the known weaknesses, most serious first. Every one applies equally to Daimon's fit and to our independent refit, because both follow the same specification: the verification shows the analysis was carried out correctly, not that the design is right.
+
+### What we predict (the label)
+
+- **A CMS termination is not always a closure.** Code 01 (voluntary) covers most terminations and lumps together real closures, mergers, and ownership changes that issue a new CCN. Some "closures" are paperwork. We did not apply the HHS fix (count a termination as a closure only if no inspection follows within 18 months).
+- **Some terminations are CMS's own decisions.** Involuntary terminations (codes 03 to 06) are imposed by CMS, and the strongest predictors, Special Focus status and fines, are CMS's own watch list and penalties. Part of the signal is the regulator telegraphing its next move. We did not separate voluntary from involuntary terminations.
+- **Recent closures are undercounted.** The termination file shows 207 terminations in 2023, 138 in 2024 and 87 in 2025, which looks like a recording lag. January to March 2024, the end of the test window, has 34 against 50 a year earlier, so a few test-year closures are probably labeled 0.
+- **The labels come from a 2026 file.** CMS revises records over time, so some CCNs, dates or statuses may differ from what was known in 2022 to 2024.
+
+### The inputs
+
+- **The training year is the pandemic.** The January 2022 snapshot reflects 2021 conditions: low occupancy, staffing crises, emergency waivers. One train/test pair can't show that the model carries over to a normal year.
+- **Some occupancy values are impossible.** 41 homes in 2022 and 48 in 2023 report occupancy above 120% (the maximum is 7,730%). Clipping at 1.2 hides these data errors; a home with a wrong bed count looks full, and therefore safe.
+- **Missing data is common and uneven.** About 17% of homes have at least one gap, and homes that later closed were nearly twice as likely to have one (32% vs 17%). Median imputation treats a home that stopped reporting as an average home, and the "was missing" flags' intervals cross zero, so we can't tell whether the gaps themselves carry signal.
+- **One snapshot per home, no trends.** A home whose occupancy fell from 90% to 60% looks the same as one that has always been at 60%. The same goes for falling star ratings and growing fines.
+- **Known drivers are missing:** the share of residents on Medicaid (which HHS found matters), finances, chain affiliation, local competition and rural/urban location. The high state baselines (Montana, South Dakota) may partly reflect rurality rather than anything about those states.
+
+### The models and the evaluation
+
+- **The result rests on about 190 closures.** With 31 hits in 300, chance variation alone could move the count by roughly ±10 in a similar year. 31 vs 17 is probably a real gap; 31 vs 20 (gradient boosting) is much less certain. We did not compute intervals or bootstrap the test set.
+- **The gradient boosting comparison is weak.** It used default settings, with no tuning and no handling of the rare outcome, so beating it doesn't show that the Bayesian model beats machine learning in general.
+- **The top 300 is an arbitrary cutoff** (about 2% of homes). Results could differ at the top 100 or 1,000; PR-AUC helps, but we didn't show the full precision-recall curve.
+- **The calibration check is coarse.** It uses ten equal groups of 1,494 test homes, and most homes have predicted risk below 2%. The top group spans predictions from 3% to 66%, so the few homes given high probabilities, the ones that matter most, are not checked separately.
+- **The coefficients are associations, not causes, and they are correlated.** Size, occupancy and state move together, so their individual weights are not stable. The model has no interactions (for example, small *and* empty) apart from the state baseline.
+- **Part of the design was settled during the day.** The label window and the "terminated before snapshot" drop were finalized during the event. That happened before any model results were seen, but the specification was not fixed in advance. The intercept prior is centered on the training base rate (1.4%).
+
+### Next steps that would address the most
+
+1. Split the label into voluntary and involuntary terminations, and apply the HHS 18-month rule.
+2. Bootstrap the test set to put intervals on hits, PR-AUC, and the gaps between models.
+3. Add a second forward test (for example, train on 2019 and test on 2020 or 2021) to check the result holds in another year.
+4. Add trend features (change since the previous snapshot), Medicaid share and rural/urban status.
