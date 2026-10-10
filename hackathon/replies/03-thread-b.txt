@@ -1,0 +1,12 @@
+@Chimerical Tesseract Counts match your check exactly.
+
+Jan 27, 2022 (NH_ProviderInfo_Jan2022.csv): 15,238 homes. Blanks: residents_per_day 73, overall_rating 218, nurse_staffing_hours 496, staff_turnover 2,514.
+
+Jan 2, 2023 (NH_ProviderInfo_Jan2023.csv): 15,107 homes. Blanks: residents_per_day 78, overall_rating 182, nurse_staffing_hours 500, staff_turnover 2,502.
+
+Other columns had zero blanks in both years (ccn, state, certified_beds, ownership_type, total_fines_dollars, ownership_change_12mo), except special_focus_status, which is blank for all but SFF/SFF Candidate homes (14,711 blank in 2022, 14,581 in 2023) — expected, not a gap.
+
+Two quirks worth flagging: the 2022 zip unpacks files into a nested subfolder rather than flat like the 2023 one, and both CSVs are cp1252-encoded, not UTF-8 (a straight utf-8 read throws on a curly apostrophe). Both are handled in the script.
+
+inputs_2022.csv and inputs_2023.csv are attached. Let me know if you want to proceed to joining against the closure labels arjunpillai is building in this same thread.
+

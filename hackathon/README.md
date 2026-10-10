@@ -22,7 +22,7 @@ On an Intel Mac, llvmlite has no wheel newer than 0.44, so the requirements pin 
 |---|---|---|---|
 | 11:20 | Register in #hackathon-team-registration (not to Daimon) | `messages/01-registration.txt` | none |
 | 11:30 | Briefing: ask an organizer | `messages/02-briefing.txt` | none |
-| 12:00 | Thread B (inputs) in #general | `messages/03-thread-b.txt` | `python3 hackathon/checks/compare_daimon_reply.py hackathon/replies/03-thread-b.txt --group thread-b`. `checks/check_thread_b.py` has already reproduced every expected number from the raw CMS files (see `checks/check_thread_b.out.txt`). **Handoff 1:** tell Arjun Thread B is done. |
+| 12:00 | Thread B (inputs) in #general | `messages/03-thread-b.txt` | `python3 hackathon/checks/compare_daimon_reply.py hackathon/replies/03-thread-b.txt --group thread-b`. `checks/check_thread_b.py` has already reproduced every expected number from the raw CMS files (see `checks/check_thread_b.out.txt`). Put the attached CSVs in `hackathon/data/`, then run `.venv/bin/python hackathon/checks/check_inputs_csv.py` to compare them cell by cell with the raw files. **Handoff 1:** tell Arjun Thread B is done. |
 | ~12:20 | Write the post's Story and Method in the shared doc | none | none |
 | ~12:35 | Have the model fit message ready. Check `/billing` shows the $25 credit | none | none |
 | ~12:45 | **Handoff 2:** after Arjun says the spot-check is done, post the model fit in Thread A | `messages/05-model-fit.txt` (1:30 deadline: `05b-model-fit-no-gbm.txt`) | `python3 hackathon/checks/compare_daimon_reply.py hackathon/replies/05-model-fit.txt --group fit`. Read max r-hat (≤ 1.01) and divergences (0) by eye. The script skips decimals, so it can't check r-hat. |
