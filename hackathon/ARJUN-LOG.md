@@ -41,6 +41,6 @@ The weights barely move (Special Focus +0.90, beds −0.78, occupancy −0.56), 
 - `hackathon/ARJUN-LOG.md`: this file.
 - `hackathon/checks/lookup_ccn.py`: prints the raw POS and Jan 2022 rows for given CCNs.
 - `hackathon/checks/count_labels.py`: expected label counts for any January snapshot. It reproduces Daimon's 2022 counts exactly.
-- `hackathon/deck/`: the Daimon-generated presentation.
+- `hackathon/deck/`: the Daimon-generated presentation and the 70-second demo video.
 
 Both scripts read the raw downloads from `hackathon/data/raw/`, which is git-ignored. Raw CMS files, per-home CSVs and planning PDFs are not in the repo. Claude Code wrote the two scripts and this log.
