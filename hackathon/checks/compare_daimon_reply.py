@@ -41,7 +41,7 @@ EXPECTED = [
     ("fit", "chance hits in top 300 (300 x 0.013)", 3.9, True),
 ]
 
-NUM = re.compile(r"(?<![\w.])-?(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?(%?)")
+NUM = re.compile(r"(?<![\w.])(-?)(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?(%?)")
 
 RHAT_MAX = 1.01
 TOP_N = 300
@@ -57,7 +57,8 @@ MODELS = {
 
 def numbers(text):
     """Every number in the text as float, commas removed; '42%' stays 42.0."""
-    return [float(w.replace(",", "") + f) for w, f, _ in NUM.findall(text)]
+    text = text.replace("\u2212", "-")  # Unicode minus sign
+    return [float(sg + w.replace(",", "") + f) for sg, w, f, _ in NUM.findall(text)]
 
 
 # ---------- numbers mode ----------
