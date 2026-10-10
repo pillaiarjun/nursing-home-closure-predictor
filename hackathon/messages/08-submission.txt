@@ -1,0 +1,7 @@
+Team: Closure Predictors
+Track: Track 02, Data Journalism
+Finding: [ONE SENTENCE]
+What we built: a forward test of whether public CMS data can flag a nursing home closure a year ahead. Three models (a rule of thumb, a Bayesian logistic regression in PyMC, gradient boosting), trained on 2022 homes and scored on 2023 homes.
+Post: [BLOG LINK]
+Code and data: [ZIP LINK] (the README lists the three CMS download links and the run order)
+Daimon thread: [THREAD LINK]

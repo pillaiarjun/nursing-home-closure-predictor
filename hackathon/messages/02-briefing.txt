@@ -1,0 +1,2 @@
+- Does a Daimon permanent blog link count as "published" for Track 2, or do they want Medium, LinkedIn, or a personal site?
+- Are new PyMC modeling skills available in Daimon today, and should we attach one for the Bayesian model?

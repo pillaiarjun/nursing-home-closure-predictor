@@ -1,0 +1,1 @@
+@Daimon Retry the download once. If it fails again, report the exact URL and HTTP status.

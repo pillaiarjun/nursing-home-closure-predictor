@@ -1,0 +1,3 @@
+Team: Closure Predictors
+Members: Soham Banerjee, Arjun Pillai
+Track: 2, Data Journalism. Can public CMS data flag a nursing home closure a year ahead?

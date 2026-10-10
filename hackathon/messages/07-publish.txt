@@ -1,0 +1,3 @@
+@Daimon Publish our post as a permanent blog. The attached file is the post text; put the tables and charts from the results package where it says [TABLE] or [CHART]. Add a link to PyMC Labs: https://www.pymc-labs.com/. No facility names anywhere. Precompute everything, so the page never refits a model when someone opens it.
+Then zip all code, the intermediate tables (labels.csv, inputs_2022.csv, inputs_2023.csv, train_2022.csv, test_2023.csv and the model outputs), and a README with the three source download links and the run order. Attach the zip here.
+Show me the counts before going further.

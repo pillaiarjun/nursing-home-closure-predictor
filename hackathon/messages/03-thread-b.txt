@@ -1,0 +1,18 @@
+@Daimon We are testing whether public CMS data can flag a nursing home closure a year ahead. In this thread, build the model inputs only.
+Download two CMS Care Compare snapshots. Jan 27, 2022: https://data.cms.gov/provider-data/sites/default/files/dataset-archives/theme/nursing-homes/nursing-homes_2022-01-27.zip
+Jan 2, 2023: https://data.cms.gov/provider-data/sites/default/files/dataset-archives/theme/nursing-homes/nursing-homes_2023-01-02.zip
+From each zip use only NH_ProviderInfo_Jan2022.csv and NH_ProviderInfo_Jan2023.csv. Read every column as text, then keep and rename these columns (the names are the same in both years):
+• Federal Provider Number -> ccn (text, keep leading zeros)
+• Provider State -> state
+• Number of Certified Beds -> certified_beds
+• Average Number of Residents per Day -> residents_per_day
+• Ownership Type -> ownership_type
+• Overall Rating -> overall_rating
+• Reported Total Nurse Staffing Hours per Resident per Day -> nurse_staffing_hours
+• Total nursing staff turnover -> staff_turnover
+• Total Amount of Fines in Dollars -> total_fines_dollars
+• Provider Changed Ownership in Last 12 Months -> ownership_change_12mo (Y or N)
+• Special Focus Status -> special_focus_status (blank, SFF Candidate, or SFF)
+Convert the numeric columns to numbers and leave blanks missing; do not fill them. Add occupancy = residents_per_day / certified_beds. Save inputs_2022.csv and inputs_2023.csv to /mnt/session/outputs so they attach to your reply.
+Report row counts and blanks per column. Our check: 15,238 homes in Jan 2022 and 15,107 in Jan 2023. Blanks in Jan 2022: residents_per_day 73, overall_rating 218, nurse_staffing_hours 496, staff_turnover 2,514.
+Show me the counts before going further.

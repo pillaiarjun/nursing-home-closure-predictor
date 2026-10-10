@@ -1,0 +1,1 @@
+@Daimon Sampling is too slow. Cut to 2 chains, 300 tune, 300 draws, and say so in the output.
