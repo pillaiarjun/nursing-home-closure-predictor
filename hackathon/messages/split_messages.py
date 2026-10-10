@@ -51,6 +51,22 @@ def main():
     assert "three" not in no_gbm, "leftover 'three' in 05b"
     (OUT / "05b-model-fit-no-gbm.txt").write_text(no_gbm)
 
+    # 1:30-deadline variants of 06 and 08 to match 05b. "three CMS download
+    # links" in 08 is about data sources, not models, and stays.
+    for src, dst, swaps in [
+        ("06", "06b-results-package-two-models.txt",
+         [("The three-model comparison table", "The two-model comparison table")]),
+        ("08", "08b-submission-two-models.txt",
+         [("Three models (a rule of thumb, a Bayesian logistic regression in PyMC, gradient boosting)",
+           "Two models (a rule of thumb and a Bayesian logistic regression in PyMC)")]),
+    ]:
+        text = (OUT / NAMES[src]).read_text()
+        for old, new in swaps:
+            assert old in text, f"expected wording not found in {src}: {old!r}"
+            text = text.replace(old, new)
+        assert not re.search(r"three.model|boosting", text, re.I), f"leftover model wording in {dst}"
+        (OUT / dst).write_text(text)
+
     stall = secs["Stall messages"]
     for label, fname in STALLS.items():
         m = re.search(rf"^{label}:\n(.+)$", stall, flags=re.M)

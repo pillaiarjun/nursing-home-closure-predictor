@@ -1,0 +1,8 @@
+@Daimon Results package for our Writer, from the fitted models above, all on the 2023 test table:
+1. The two-model comparison table: hits in the top 300, recall of 2023 terminations within the top 300, PR-AUC, against the 1.3% base rate.
+2. The calibration table for model 2.
+3. The model 2 coefficient table: posterior means with 90% intervals, on the standardized scale.
+4. The state-intercept table with 90% intervals, sorted.
+5. One plain-English paragraph on which inputs mattered most and in which direction.
+No facility names anywhere in the output.
+Show me the counts before going further.
