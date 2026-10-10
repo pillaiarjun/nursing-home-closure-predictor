@@ -25,14 +25,19 @@ We used a forward test, so the model never sees the future it is asked to predic
 
 ## Data
 
-[Arjun to write. Starter from the game plan:]
+Everything comes from free CMS downloads, so anyone can rerun it.
 
-Two public CMS downloads cover everything, and they join cleanly on the CMS Certification Number.
+- **Which homes closed, and when:** the CMS Provider of Services file (Q2 2026). It records whether each Medicare- or Medicaid-certified nursing home was terminated, and on what date.
+- **What each home looked like beforehand:** Care Compare snapshots from January 27, 2022 and January 2, 2023. The columns we use are the same in both years.
 
-- **Provider of Services file, Q2 2026.** Which homes were terminated and when. Nursing homes are provider type 20; termination code 00 means active, anything else means terminated; the termination date gives the timing.
-- **Care Compare snapshots, January 27, 2022 and January 2, 2023.** Each home's traits at the start of each year. The columns we use are identical in both years.
+The files join on the CMS Certification Number: 15,197 of the 15,238 homes in the January 2022 snapshot (99.7%) and 15,075 of the 15,107 in January 2023 (99.8%) match the termination file. We drop the unmatched homes, the homes already closing in the months right after each snapshot, and homes CMS had terminated before the snapshot date (61 in 2022, 87 in 2023). Those last ones still appear in the snapshot, but they were no longer at risk of closing. That leaves:
 
-15,197 of the 15,238 homes in the January 2022 snapshot (99.7%) and 15,107 of the January 2023 snapshot (99.8%) matched the termination file. [CONFIRM unmatched counts: 41 and 32]
+| | Homes | Closed in the next year | Rate |
+|---|---|---|---|
+| Train: January 2022 traits, closures April 2022 to March 2023 | 15,107 | 206 | 1.4% |
+| Test: January 2023 traits, closures April 2023 to March 2024 | 14,940 | 190 | 1.3% |
+
+We checked five homes by hand against the raw CMS files, and every label matched. Those five also show why one number isn't enough: the three that closed were 36%, 57% and 74% full, and one that stayed open was 49% full.
 
 All three files are public downloads from data.cms.gov; the links and run order are in the README of the attached code and data.
 
@@ -70,10 +75,9 @@ All three files are public downloads from data.cms.gov; the links and run order 
 
 ## Caveats
 
-[Arjun to write. Starter from the game plan:]
-
-- **A termination is not always a closure.** In the Provider of Services file, mergers and voluntary closures carry the same termination code, so our label is "terminated by CMS," which overcounts true closures. HHS's fix is to count a termination as a closure only if no certification survey follows within 18 months; we did not have time to apply it.
-- **Recent years in the termination file look incomplete.** It records 207 terminations in 2023, 138 in 2024 and 87 in 2025, which looks like a recording lag rather than a real drop. Our test window ends in March 2024, and January to March 2024 shows 34 terminations against 37 in the same months of 2022, so the lag should cost us little, but some 2023 test-year closures may be missing from the labels.
+- **A termination is not always a closure.** CMS gives mergers and voluntary closures the same termination code (HHS, 2024), so our label, "terminated by CMS," overcounts true closures. HHS's fix, counting a termination only if no inspection follows within 18 months, didn't fit in a two-hour build.
+- **Recent years look undercounted.** The file shows 207 terminations in 2023, 138 in 2024 and 87 in 2025, most likely because recent closures haven't all been recorded yet. Most of the drop falls after our test window, in April to December 2024 (104, against 157 a year earlier). But January to March 2024, the window's last three months, has 34, below the 50 a year earlier, so the test year may be missing a few closures.
+- **What the model leans on is not what causes closure.** Size, occupancy and state move together, so the coefficients show which traits the model relies on, not independent causes.
 - **One test year.** We have about 190 events to score on. Differences of a few hits between models are inside the noise, and the 90% intervals on the coefficients and state baselines are wide for that reason.
 - **No facility names.** We publish what predicts closure, how well it held up on a year the model never saw, and risk by state. We do not publish a list of homes, because a public "likely to close" list can cause the closure it predicts: families move residents out, staff leave, lenders pull back.
 
