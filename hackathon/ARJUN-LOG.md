@@ -4,7 +4,7 @@ Times are ET. Every Daimon message was sent from Arjun's Discord account after h
 
 ## Links
 
-- Blog (published 1:19, permanent): https://daimon-notebook.pymc-labs.com/n/1A-JFE8fk4k8-nursing-home-closures/?access_token=FiO4nK060BvaHQhYfAhqnADswOufS4WINrEvKRjRcIo
+- Blog (published 1:19, permanent): https://daimon-notebook.pymc-labs.com/n/1A-JFE8fk4k8-nursing-home-closures/
 - Model, results, publish and 2021 threads: "Predict facility closures with three models" (https://discord.com/channels/1479548725645807638/1558522960279642173). The code-and-data zip, `nursing-home-closures-bundle.zip`, is attached there.
 - Label and join checks: Thread A, "Build nursing home closure labels from CMS data" (https://discord.com/channels/1479548725645807638/1558516103985111061).
 
